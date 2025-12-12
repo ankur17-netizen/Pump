@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pump Selection System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f3f5f7;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background: #007bff;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #e9f6ff;
+            border: 1px solid #bcdffd;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Pump Selection System</h2>
+
+    <label>Flow Rate (LPM)</label>
+    <input type="number" id="flow" placeholder="Enter flow rate">
+
+    <label>Head (meters)</label>
+    <input type="number" id="head" placeholder="Enter head">
+
+    <label>Fluid Type</label>
+    <select id="fluid">
+        <option value="water">Water</option>
+        <option value="oil">Oil</option>
+        <option value="chemical">Chemical</option>
+    </select>
+
+    <button onclick="selectPump()">Select Pump</button>
+
+    <div id="output" class="result" style="display:none;"></div>
+</div>
+
+<script>
+function selectPump() {
+    const flow = Number(document.getElementById("flow").value);
+    const head = Number(document.getElementById("head").value);
+    const fluid = document.getElementById("fluid").value;
+
+    if (!flow || !head) {
+        alert("Please enter valid flow rate and head.");
+        return;
+    }
+
+    let model = "";
+
+    // Basic example decision logic
+    if (flow <= 80 && head <= 20) {
+        model = "Model A – Domestic Pump";
+    } else if (flow <= 200 && head <= 40) {
+        model = "Model B – Industrial Pump";
+    } else if (flow <= 500 && head <= 70) {
+        model = "Model C – High Efficiency Pump";
+    } else {
+        model = "Model D – Heavy Duty Pump";
+    }
+
+    // Fluid type adjustments (example)
+    if (fluid === "oil") {
+        model += " (Oil Compatible)";
+    } else if (fluid === "chemical") {
+        model += " (Chemical Resistant)";
+    }
+
+    document.getElementById("output").style.display = "block";
+    document.getElementById("output").innerHTML =
+        `<strong>Recommended Pump:</strong><br>${model}`;
+}
+</script>
+
+</body>
+</html>
